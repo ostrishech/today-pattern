@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오늘의 패턴</title>
+  <meta name="description" content="오늘의 일기를 원단의 반복 패턴으로 남기는 텍스타일 일기장">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FBF6EA'/%3E%3Ccircle cx='10' cy='10' r='5' fill='%23B0476A'/%3E%3Ccircle cx='22' cy='22' r='5' fill='%232F5D35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- 상단 얇은 분홍 띠 -->
+    <div class="announce">패턴은 날짜마다 한 장씩, 이 브라우저에 차곡차곡 쌓입니다</div>
+
+    <!-- 머리글: 가운데 정렬된 라벨과 메뉴 -->
+    <header class="masthead">
+      <div class="frame frame-logo">
+        <img src="assets/frame-logo.svg" alt="" aria-hidden="true">
+        <h1 class="frame-text">오늘의 패턴</h1>
+      </div>
+      <p class="crest-sub">Today’s Pattern · 텍스타일 일기장</p>
+      <nav class="menu" aria-label="화면 전환">
+        <a href="#write" class="tab" data-tab="write" aria-current="page">일기 쓰기</a>
+        <span class="menu-dot" aria-hidden="true">✿</span>
+        <a href="#gallery" class="tab" data-tab="gallery">모아보기</a>
+      </nav>
+      <p class="intro">
+        하루의 일기를 원단 한 장의 반복 무늬로 남깁니다.
+        장면과 분위기가 색과 무늬가 되고, 완성된 원단은 날짜별로 모아집니다.
+      </p>
+    </header>
+
+    <div class="lace" aria-hidden="true"></div>
+    <!-- 원단 배너: 배경은 자바스크립트가 만든 샘플 패턴, 중앙에 장식 프레임 라벨 -->
+    <section class="banner" id="fabric-banner" aria-label="오늘의 원단 배너">
+      <div class="frame frame-banner">
+        <img src="assets/frame-banner.svg" alt="" aria-hidden="true">
+        <p class="frame-text">오늘의 원단</p>
+      </div>
+    </section>
+
+    <main>
+      <!-- 일기 쓰기 화면 -->
+      <section id="view-write" class="view">
+        <div class="write-grid">
+          <form id="diary-form" class="panel" novalidate>
+            <h2>오늘의 기록</h2>
+
+            <div class="field">
+              <label for="diary-date">날짜</label>
+              <input type="date" id="diary-date" name="date">
+            </div>
+
+            <div class="field">
+              <label for="diary-text">일기</label>
+              <textarea id="diary-text" name="text" rows="9"
+                placeholder="오늘 있었던 장면, 공기, 떠오른 단어를 자유롭게 적어 보세요.&#10;예: 비 오는 아침 창가에서 따뜻한 커피를 마셨다. 마음이 차분해졌다."></textarea>
+              <div class="form-meta"><span id="char-count">0자</span></div>
+            </div>
+
+            <p id="form-message" class="message" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn">패턴 만들기</button>
+          </form>
+
+          <section class="panel preview-panel" aria-labelledby="preview-title">
+            <h2 id="preview-title">원단 미리보기</h2>
+
+            <div id="preview-empty" class="empty">
+              일기를 적고 ‘패턴 만들기’를 누르면<br>
+              여기에 하루의 원단이 나타납니다.
+            </div>
+
+            <div id="preview" hidden>
+              <div id="swatch" class="swatch" role="img" aria-label="만든 패턴 미리보기 (반복해서 보여줍니다)"></div>
+
+              <dl class="analysis">
+                <dt>감정 색</dt>
+                <dd id="an-mood"></dd>
+              </dl>
+
+              <button id="save-btn" class="btn accent" type="button" disabled>기록으로 저장</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 모아보기 화면: 저장된 하루의 원단이 패치워크처럼 이어집니다 -->
+      <section id="view-gallery" class="view" hidden>
+        <div class="gallery-head">
+          <div>
+            <h2>모아보기</h2>
+            <p id="gallery-count" class="count"></p>
+          </div>
+          <p class="note">
+            기록과 패턴은 <strong>지금 쓰는 이 브라우저에만</strong> 저장됩니다.
+            브라우저의 사이트 데이터를 지우면 함께 사라지고, 다른 기기에서는 보이지 않아요.
+          </p>
+        </div>
+
+        <div id="gallery-grid" class="patch-grid"></div>
+        <div id="gallery-empty" class="empty" hidden></div>
+      </section>
+    </main>
+
+    <!-- 하단: 물결 테두리와 작은 바늘·실·가위 장식 -->
+    <footer class="footer">
+      <ul class="footer-icons">
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 L36 12" /><ellipse cx="38" cy="10" rx="4" ry="2.4" transform="rotate(-45 38 10)" /></svg>
+          <span>하루 한 편 쓰기</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="12" /><path d="M24 12 Q 30 18 24 24 T 24 36" /></svg>
+          <span>원단 한 장 만들기</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="34" r="5" /><circle cx="34" cy="34" r="5" /><path d="M18 30 L34 10 M30 30 L14 10" /></svg>
+          <span>PNG로 저장하기</span>
+        </li>
+      </ul>
+      <p class="footer-note">오늘의 패턴 · 기록은 이 브라우저 안에만 머뭅니다</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/analyze.js"></script>
+  <script src="js/pattern.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
