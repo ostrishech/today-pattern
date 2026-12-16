@@ -7,7 +7,7 @@
 완성된 원단은 PNG 파일 한 장씩 내려받을 수 있습니다.
 
 - 웹사이트: https://ostrishech.github.io/today-pattern/
-- 코드 저장소: https://github.com/ostrishech/today-pattern
+
 
 ## 주요 기능
 
